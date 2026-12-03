@@ -1,0 +1,38 @@
+name: Synchronize literature Excel from canonical CSV
+on:
+  push:
+    branches: [main]
+    paths:
+      - '01_Literature/references.csv'
+      - 'tools/build_excel.py'
+      - '.github/workflows/build-literature-excel.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate literature register
+        run: python tools/check_reference_register.py
+      - name: Generate synchronized Excel file
+        run: python tools/build_excel.py
+      - name: Commit generated Excel workbook only when changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 01_Literature/WaveletBC7_Literature_Matrix.xlsx
+          if git diff --cached --quiet; then
+            echo "Excel workbook already synchronized"
+          else
+            git commit -m "Sync research Excel workbook from verified-status CSV register"
+            git push
+          fi
