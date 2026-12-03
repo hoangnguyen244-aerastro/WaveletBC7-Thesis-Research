@@ -1,3 +1,16 @@
+## 🔎 TÀI LIỆU & MẪU LUẬN VĂN — mở trực tiếp / открыть
+
+- **[📚 THƯ VIỆN KHOA HỌC: tìm tên, DOI, PDF, tiếng Nga/Anh](01_Literature/READ_ME_FIRST.md)** — theo từng thư mục chủ đề, dùng được trên điện thoại.
+- **[📗 MA TRẬN EXCEL: 31 mục, đường dẫn và tình trạng PDF](01_Literature/WaveletBC7_Literature_Matrix.xlsx)**.
+- **[📝 MẪU WORD VКР TỔNG HỢP — đủ năm chương](05_Thesis/Templates/WaveletBC7_VKR_Master_Template_RU.docx)**.
+- **[📄 NĂM FILE MẪU WORD CHO TỪNG CHƯƠNG](05_Thesis/Templates/FORMAT_REQUIREMENTS_FROM_PAMYATKA.md)**.
+- **[🧾 QUY CÁCH theo Pamyatka gốc](05_Thesis/Templates/FORMAT_REQUIREMENTS_FROM_PAMYATKA.md)**.
+- **[🔐 Quyền sử dụng và checksum PDF](01_Literature/PDF_ARCHIVE_MANIFEST.json)**.
+
+**Không có nội dung luận văn hoặc số liệu thí nghiệm được bịa.** Một số tài liệu là ứng viên chưa kiểm chứng; PDF có bản quyền không được tự ý tái phân phối.
+
+---
+
 # 📖 READ THE THESIS / ĐỌC LUẬN VĂN / ЧИТАТЬ ДИССЕРТАЦИЮ
 
 **[👉 Open the electronic thesis reader — Trang đọc luận văn / Электронная книга](https://hoangnguyen244-aerastro.github.io/WaveletBC7-Thesis-Research/)**
