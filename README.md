@@ -1,3 +1,11 @@
+# 📖 READ THE THESIS / ĐỌC LUẬN VĂN / ЧИТАТЬ ДИССЕРТАЦИЮ
+
+**[👉 Open the electronic thesis reader — Trang đọc luận văn / Электронная книга](https://hoangnguyen244-aerastro.github.io/WaveletBC7-Thesis-Research/)**
+
+If that address is not active yet: GitHub repository **Settings → Pages → Deploy from a branch → main → /docs → Save**. The reader includes a clickable table of contents, numbered page turns, search, references and figure/table navigation. **It is a scientific draft, not a fully written or approved thesis.** The site is public; do not put private content in the published docs.
+
+---
+
 # WaveletBC7 — Thesis Research Workspace
 
 **Registered thesis title (do not change):**
