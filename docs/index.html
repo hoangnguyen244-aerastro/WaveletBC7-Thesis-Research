@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WaveletBC7 — Электронная диссертация</title>
+<meta name="description" content="Интерактивная структура магистерской диссертации WaveletBC7: главы, поиск, ссылки на исследования и код.">
+<style>
+:root{--ink:#172a38;--muted:#607489;--blue:#245877;--teal:#007f77;--paper:#fffdf8;--bg:#e7edf1;--border:#d9e3ea;--gold:#e5b35e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button,input{font:inherit}button{cursor:pointer}a{color:#115a80;text-underline-offset:3px}a:hover{color:#00867e}
+header{height:74px;background:#102e41;color:#f5fcff;display:flex;align-items:center;gap:14px;padding:12px 25px;box-shadow:0 3px 12px #20364726}
+header .mark{width:37px;height:42px;border:2px solid #d5b67c;border-radius:4px;display:grid;place-items:center;font-size:23px}
+header .name{font:700 19px system-ui,sans-serif;letter-spacing:.03em}header .sub{font:12px system-ui,sans-serif;color:#c5d5df;margin-top:3px}
+.top{display:grid;grid-template-columns:270px minmax(0,1fr);height:calc(100vh - 74px)}
+aside{background:#f7fafb;border-right:1px solid #c9d6de;overflow:auto;padding:19px 16px}
+aside h2{font:700 12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#62798b;margin:10px 0}
+#search{width:100%;padding:12px;border:1px solid #b7cbd7;border-radius:9px;font:14px system-ui,sans-serif;background:white}
+#status{min-height:23px;color:#597388;font:12px system-ui,sans-serif;margin:9px 0}
+#toc{display:flex;flex-direction:column;gap:4px}
+#toc button{text-align:left;padding:11px 12px;background:transparent;border:0;border-left:3px solid transparent;border-radius:5px;font:14px/1.35 system-ui,sans-serif;color:#2d485c}
+#toc button:hover{background:#e8f1f3}#toc button.active{background:#dcebef;border-left-color:#00867e;font-weight:700}
+.tip{font:12px/1.6 system-ui,sans-serif;color:#50697b;background:#e6edf2;border-radius:9px;padding:12px;margin:17px 0}
+main{overflow:auto;padding:22px 4vw 32px}
+.toolbar{max-width:980px;margin:0 auto 15px;display:flex;justify-content:space-between;align-items:center;gap:14px;font:13px system-ui,sans-serif;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button,.navbutton{border:1px solid #bdd0d9;color:#21475a;border-radius:7px;background:white;padding:9px 12px;font:600 13px system-ui,sans-serif}
+.tabs button.active{background:#173f54;color:white;border-color:#173f54}
+.book{perspective:1500px;max-width:980px;margin:auto}
+.sheet{min-height:645px;background:var(--paper);padding:56px clamp(23px,6vw,78px) 57px;border:1px solid #e8dfd1;box-shadow:0 16px 35px #18354828,6px 6px 0 #f6f1e7,9px 9px 0 #d9e1e6;position:relative;transition:opacity .16s,transform .28s}
+.sheet.flip{opacity:.5;transform:rotateY(-7deg)}
+.pageindex{position:absolute;bottom:22px;right:50px;color:#7a8188;font:13px Georgia,serif}
+.kicker{font:700 12px system-ui,sans-serif;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.26;margin:18px 0 27px}h2{font-size:21px;margin:30px 0 12px;color:#153a54}p{font-size:17px;line-height:1.85;margin:12px 0 17px;text-align:justify}
+.summary{font:14px/1.65 system-ui,sans-serif;color:#516b7b;border-left:3px solid var(--gold);padding:10px 16px;background:#faf5eb;margin-bottom:25px}
+.note{font:14px/1.7 system-ui,sans-serif;background:#eaf4f5;padding:12px 16px;border-radius:8px}
+.figure{border:1px solid #b7d2d7;background:#f8fbfb;border-radius:8px;margin:23px 0;padding:16px;text-align:center}
+.figure figcaption{font:13px/1.6 system-ui,sans-serif;color:#527080;margin-top:13px}
+.pipeline{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.node{background:#e2eef1;border:1px solid #7ba7b5;border-radius:7px;padding:12px 8px;font:13px system-ui,sans-serif;max-width:155px}
+.arrow{font:25px system-ui,sans-serif;color:#587a88}
+table{width:100%;border-collapse:collapse;font:13px/1.65 system-ui,sans-serif;margin:20px 0}th,td{border-bottom:1px solid #d8e4e6;padding:10px;text-align:left;vertical-align:top}th{background:#e8f1f3}
+.ref{font:13px system-ui,sans-serif;vertical-align:super;text-decoration:none;padding:2px 4px;background:#e6eef7;border-radius:4px}
+.bottom{max-width:980px;margin:17px auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.bottom strong{font:13px system-ui,sans-serif;color:#516d79}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #dc9a3e;outline-offset:2px}
+.hide{display:none!important}.mobileMenu{display:none}
+@media(max-width:850px){.top{display:block;height:auto}aside{max-height:300px;border:0;border-bottom:1px solid #bdced6}main{overflow:visible;padding:13px}.sheet{min-height:600px;padding:32px 21px 55px}.toolbar{flex-direction:column;align-items:stretch}header .name{font-size:15px}p{text-align:left;font-size:16px}.pageindex{right:25px}}
+@media print{body{background:white}header,aside,.toolbar,.bottom{display:none!important}.top{display:block;height:auto}main{padding:0;overflow:visible}.sheet{box-shadow:none;border:0;min-height:auto;padding:20mm}.pageindex{display:none}}
+</style>
+</head>
+<body>
+<header><div class="mark">W</div><div><div class="name">WAVELET–BC7 · ЭЛЕКТРОННАЯ ДИССЕРТАЦИЯ</div><div class="sub">Научная рабочая версия · содержание проходит проверку и согласование</div></div></header>
+<div class="top">
+<aside><h2>Поиск / Tìm kiếm</h2><input id="search" type="search" placeholder="Например: PSNR, Haar, BC7…" aria-label="Поиск по тексту и названиям"/><div id="status">Введите слово для поиска</div><h2>Оглавление / Mục lục</h2><nav id="toc" aria-label="Содержание"></nav><div class="tip"><strong>Как читать:</strong> выберите главу слева, используйте стрелки внизу; нажимайте ссылки [1], [2] и рисунки, чтобы открыть источники и материалы. Это интерактивный план и проверяемые заметки, а не окончательный текст утверждённой ВКР.<br><br><strong>Tiếng Việt:</strong> Chọn chương bên trái, lật trang bằng nút dưới, tìm theo từ khóa. Nhấn mã tài liệu để mở nguồn.</div></aside>
+<main><div class="toolbar"><div class="tabs"><button class="active" data-tab="reader">📖 Книга</button><button data-tab="refs">📚 Источники</button><button data-tab="figs">📊 Рисунки и таблицы</button></div><div id="counter" aria-live="polite"></div></div><div class="book"><article id="paper" class="sheet" aria-live="polite"></article></div><div class="bottom"><button class="navbutton" id="prev">← Предыдущая / Trước</button><strong id="pageCount"></strong><button class="navbutton" id="next">Следующая / Sau →</button></div></main>
+</div>
+<script>
+"use strict";
+const codeRepo="https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression";
+const codeSHA="565ec67ec80e1a34c68f65a6deb48647ca1d1365";
+const filesBase=codeRepo+"/blob/"+codeSHA+"/";
+const refs=[
+{id:"EN-001",name:"Mavridis & Papaioannou. Texture Compression using Wavelet Decomposition",url:"https://doi.org/10.1111/j.1467-8659.2012.03203.x",kind:"Статья: Wavelet и сжатие текстур"},
+{id:"EN-002",name:"Mallat. A Theory for Multiresolution Signal Decomposition",url:"https://doi.org/10.1109/34.192463",kind:"Математическая теория DWT"},
+{id:"EN-003",name:"Chang, Yu & Vetterli. Adaptive Wavelet Thresholding",url:"https://doi.org/10.1109/83.862633",kind:"Адаптивные пороги; не тождественны алгоритму работы"},
+{id:"EN-004",name:"Donoho. De-Noising by Soft-Thresholding",url:"https://doi.org/10.1109/18.382009",kind:"Пороговая обработка"},
+{id:"EN-005",name:"Wang et al. Structural Similarity",url:"https://doi.org/10.1109/TIP.2003.819861",kind:"SSIM"},
+{id:"TECH-001",name:"Microsoft. BC7 Format",url:"https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc7-format",kind:"Официальная спецификация"},
+{id:"TECH-003",name:"Microsoft. DirectXTex",url:"https://github.com/microsoft/DirectXTex",kind:"Программные средства"},
+{id:"EN-008",name:"Efron. Bootstrap Methods",url:"https://projecteuclid.org/journals/annals-of-statistics/volume-7/issue-1/Bootstrap-Methods-Another-Look-at-the-Jackknife/10.1214/aos/1176344552.full",kind:"Статистический метод"}
+];
+const cite=(id)=>{const a=refs.find(r=>r.id===id);return a?'<a class="ref" target="_blank" rel="noopener noreferrer" title="'+a.name+'" href="'+a.url+'">['+id+'] ↗</a>':""};
+const src=(path,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+filesBase+path+'">'+label+' ↗</a>';
+const pages=[
+{nav:"Титульный лист",title:"ИССЛЕДОВАНИЕ ВЛИЯНИЯ АДАПТИВНОЙ ВЕЙВЛЕТ-ПРЕДОБРАБОТКИ НА КАЧЕСТВО БЛОЧНОГО СЖАТИЯ ТЕКСТУР BC7",body:'<p style="text-align:center;margin-top:40px">Магистерская диссертация · 09.04.02 «Информационные системы и технологии»</p><p style="text-align:center">Санкт-Петербург · 2027</p><div class="summary" style="margin-top:55px"><strong>Статус:</strong> интерактивный научный рабочий макет. Название темы утверждено в административном порядке; план пяти глав ожидает согласования руководителя. Полный текст глав находится в подготовке.</div><p style="text-align:center"><a href="'+codeRepo+'">Исходный код и экспериментальные данные ↗</a></p>'},
+{nav:"Введение",title:"ВВЕДЕНИЕ",body:'<div class="summary">Цель: разработка и экспериментальная оценка адаптивной вейвлет-предобработки для исследования влияния на качество восстановления RGB-текстур после BC7.</div><h2>Актуальность</h2><p>Формат BC7 применяет блочное представление текстур. При фиксированных размерах и количестве уровней детализации объём кодирования определяется форматом, поэтому основное внимание в данном исследовании уделяется качеству восстановления, а не сокращению размера BC7-файла. '+cite("TECH-001")+'</p><h2>Исследовательский вопрос</h2><p>Как предварительная обработка деталей изображения с помощью вейвлет-преобразования Хаара влияет на качество восстановления после BC7 по сравнению с обычным BC7, и насколько адаптация порога вблизи границ позволяет ограничить потерю деталей? '+cite("EN-002")+cite("EN-004")+'</p><div class="note">Научная добросовестность: улучшение по сравнению с BC7 не предполагается заранее. Отрицательные результаты входят в предмет исследования.</div>'},
+{nav:"Глава 1 · Обзор",title:"ГЛАВА 1. ОБЗОР МЕТОДОВ СЖАТИЯ ТЕКСТУР",body:'<div class="summary">Задача главы: определить состояние исследований и отличить вейвлет-предобработку перед BC7 от кодирования самих вейвлет-коэффициентов.</div><h2>1.1–1.4. Текстуры и BC7</h2><p>Текстурное сжатие служит хранению данных, доступных графическому процессору во время визуализации. Особенности BC7 следует описывать по официальной спецификации. '+cite("TECH-001")+'</p><h2>1.5–1.6. Предшествующие исследования</h2><p>Работа Mavridis и Papaioannou рассматривает компрессию текстур с вейвлет-разложением. Её методологическую схему следует непосредственно сравнить с последовательностью предобработка → обратное преобразование → BC7 в настоящем проекте. '+cite("EN-001")+'</p><div class="note">До завершения поиска eLIBRARY.RU, IEEE и ACM нельзя заявлять абсолютную научную новизну метода.</div>'},
+{nav:"Глава 2 · Теория",title:"ГЛАВА 2. МАТЕМАТИЧЕСКИЕ ОСНОВЫ",body:'<div class="summary">Теоретический базис: дискретное одноуровневое вейвлет-преобразование Хаара, пороговая обработка, BC7 и метрики качества.</div><h2>2.2–2.5. Вейвлет-преобразование</h2><p>В текущей реализации выполняется двухмерное одноуровневое DWT отдельно по RGB-каналам, с сохранением LL и пороговой обработкой LH, HL, HH. '+cite("EN-002")+cite("EN-004")+'</p><p>Мягкий порог определяется как S(c,t) = sign(c)·max(|c|−t,0). В адаптивном режиме порог изменяется в зависимости от локальной карты границ; конкретная формула должна полностью совпадать с кодом. '+cite("EN-003")+'</p><h2>2.8. Метрики</h2><p>В протоколе сравниваются PSNR, SSIM, MAE и Edge MAE на исходной RGB-текстуре и изображении после декодирования BC7. '+cite("EN-005")+'</p><p>Реализация: '+src("src/wavelet.py","wavelet.py")+'; '+src("src/metrics.py","metrics.py")+'.</p>'},
+{nav:"Глава 3 · Алгоритм",title:"ГЛАВА 3. МОДЕЛЬ И АДАПТИВНЫЙ АЛГОРИТМ",body:'<div class="summary">Цель: формализовать конвейер и объяснить, когда предобработка влияет на суммарную ошибку.</div><figure class="figure" id="fig-1"><div class="pipeline"><div class="node">RGB texture</div><span class="arrow">→</span><div class="node">Haar DWT + soft threshold</div><span class="arrow">→</span><div class="node">Inverse DWT</div><span class="arrow">→</span><div class="node">BC7 encode / decode</div></div><figcaption><a href="#fig-1">Рис. 3.1.</a> Схематический алгоритм Wavelet–BC7; см. '+src("src/wavelet.py","реализацию")+'.</figcaption></figure><h2>3.3. Модель ошибок</h2><p>Пусть I — исходное изображение, I′ — изображение после вейвлет-предобработки, Î — изображение после BC7. Тогда e_total = (I′−I) + (Î−I′), а среднеквадратичная ошибка содержит и перекрёстное слагаемое. Это алгебраическое тождество, которое не гарантирует улучшения качества.</p><h2>3.5. Адаптация порога</h2><p>В коде порог t(x,y) = strength·(1−0.85·edge(x,y)). Карта границ рассчитывается с помощью фильтра Собеля, сглаживания по Гауссу и нормализации по 95-му процентилю. Это не метод BayesShrink. '+cite("EN-004")+'</p>'},
+{nav:"Глава 4 · Эксперимент",title:"ГЛАВА 4. РЕАЛИЗАЦИЯ И МЕТОДИКА",body:'<div class="summary">Воспроизводимость: одинаковые входные RGB-пиксели, кодек, режимы, метрики, раздельные валидационная и тестовая выборки.</div><h2>4.7. Данные</h2><p>Использовано 120 текстур размером 1024×1024, распределённых по шести категориям: brick, fabric, metal, organic, stone и wood. Alpha игнорируется без композитинга; исходные PNG не изменяются.</p><h2>4.8. Разбиение данных</h2><table id="table-1"><caption>Таблица 4.1. Запланированное разбиение V3</caption><thead><tr><th>Набор</th><th>На категорию</th><th>Всего</th></tr></thead><tbody><tr><td>Train (не использован для обучения)</td><td>12</td><td>72</td></tr><tr><td>Validation</td><td>4</td><td>24</td></tr><tr><td>Test</td><td>4</td><td>24</td></tr></tbody></table><h2>4.9. Проверка</h2><p>Валидация: 9 режимов на 24 изображениях. Параметры фиксируются по среднему парному изменению PSNR без просмотра test. Test: три выбранных режима на 24 отложенных изображениях.</p><p>Подтверждающие исходники: '+src("scripts/prepare_v3_validation.py","разбиение")+', '+src("scripts/select_v3_parameters.py","выбор параметров")+'.</p>'},
+{nav:"Глава 5 · Результаты",title:"ГЛАВА 5. РЕЗУЛЬТАТЫ И ОБСУЖДЕНИЕ",body:'<div class="summary">Числовые таблицы пока не опубликованы в этом читателе: требуется независимая проверка CSV и соответствия конфигураций.</div><h2>5.1–5.4. Сравнение</h2><p>Основное сравнение — один и тот же оригинал в трёх схемах: BC7 без предобработки, Fixed Haar→BC7, Adaptive Haar→BC7. Значения PSNR, SSIM, MAE и Edge MAE необходимо загружать из исходных таблиц, а не вписывать по памяти.</p><h2>5.5–5.8. Анализ</h2><p>Парные разности следует вычислять по идентификатору изображения, затем группировать по категориям материалов и оценивать неопределённость. '+cite("EN-008")+'</p><div class="note"><strong>Оригинальные GitHub Actions:</strong> <a target="_blank" rel="noopener" href="'+codeRepo+'/actions/runs/44264613921">Validation V3 ↗</a> · <a target="_blank" rel="noopener" href="'+codeRepo+'/actions/runs/44277231913">Held-out Test V3 ↗</a>.</div><p>Обсуждение должно явно содержать ограничения: фиксированная скорость BC7, один исследованный вейвлет, небольшие тестовые группы, RGB-only и отсутствие независимой перепроверки происхождения всех исходников.</p>'},
+{nav:"Заключение",title:"ЗАКЛЮЧЕНИЕ · ПЛАН",body:'<div class="summary">Раздел пишется после окончательной аудиторской сверки экспериментальных результатов; приведённые ниже пункты — не готовые выводы.</div><p>В заключении будут сопоставлены цель и задачи исследования, указаны наблюдавшиеся изменения качества восстановления, отличие Adaptive и Fixed, ограничения применимости и направления дальнейших работ.</p><p>Следует избегать утверждений о превосходстве над обычным BC7, пока такая гипотеза не подтверждена проверенными экспериментальными результатами.</p>'},
+{nav:"Список источников",title:"СПИСОК ЛИТЕРАТУРЫ · ПЕРЕХОДЫ",body:'<div class="summary">Ниже — проверяемые ссылки на источники, а не окончательно оформленный список по ГОСТ. Полные метаданные требуют отдельной проверки.</div><div id="refsInPage"></div>'}
+];
+let index=0,tab="reader",query="";
+const paper=document.getElementById("paper"),toc=document.getElementById("toc"),search=document.getElementById("search");
+function refsHTML(){return '<ol>'+refs.map(r=>'<li style="margin-bottom:13px"><a href="'+r.url+'" target="_blank" rel="noopener noreferrer">'+r.name+' ↗</a><div style="font:12px system-ui,sans-serif;color:#6b7981">'+r.id+' · '+r.kind+'</div></li>').join("")+'</ol><div class="note">Для полного перечня: <a target="_blank" href="https://github.com/hoangnguyen244-aerastro/WaveletBC7-Thesis-Research/blob/main/01_Literature/references.csv">реестр литературы на GitHub ↗</a>.</div>'}
+function figuresHTML(){return '<h2>Иллюстрации и таблицы</h2><p><a href="#fig-1" data-go="4">Рисунок 3.1 — Схема Wavelet→BC7</a></p><p><a href="#table-1" data-go="5">Таблица 4.1 — Разбиение набора данных V3</a></p><div class="note">В последующих редакциях здесь будут изображения результатов, проверенные графики и скачиваемые PDF-файлы.</div>'}
+function show(){
+  [...document.querySelectorAll(".tabs button")].forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  const result=tab==="reader"?pages[index]:{title:tab==="refs"?"НАУЧНЫЕ ИСТОЧНИКИ":"ИЛЛЮСТРАЦИИ И ТАБЛИЦЫ",body:tab==="refs"?refsHTML():figuresHTML()};
+  paper.innerHTML='<div class="kicker">'+(tab==="reader"?"Магистерская диссертация · Черновик":"Справочный раздел")+'</div><h1>'+result.title+'</h1>'+result.body+'<div class="pageindex">'+(tab==="reader"?index+1:"•")+'</div>';
+  if(tab==="reader"&&index===pages.length-1)document.getElementById("refsInPage").innerHTML=refsHTML();
+  document.getElementById("counter").textContent=tab==="reader"?"Страница "+(index+1)+" из "+pages.length:"Справочная вкладка";
+  document.getElementById("pageCount").textContent=tab==="reader"?(index+1)+" / "+pages.length:"";
+  document.getElementById("prev").disabled=tab!=="reader"||index===0;
+  document.getElementById("next").disabled=tab!=="reader"||index===pages.length-1;
+  paper.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();tab="reader";index=Number(a.dataset.go);show();}));
+  renderTOC();
+}
+function renderTOC(){
+  const q=query.toLocaleLowerCase();
+  const matches=pages.map((p,i)=>({...p,i})).filter(p=>!q||(p.title+" "+p.nav+" "+p.body.replace(/<[^>]*>/g," ")).toLocaleLowerCase().includes(q));
+  toc.innerHTML="";
+  for(const p of matches){const b=document.createElement("button");b.type="button";b.textContent=(p.i+1)+". "+p.nav;b.className=(tab==="reader"&&p.i===index)?"active":"";b.onclick=()=>{tab="reader";index=p.i;animate();};toc.append(b)}
+  document.getElementById("status").textContent=q?matches.length+" найдено страниц": "Главы и разделы";
+}
+function animate(){paper.classList.add("flip");setTimeout(()=>{show();paper.classList.remove("flip")},130)}
+document.getElementById("prev").onclick=()=>{if(index>0){index--;animate()}};
+document.getElementById("next").onclick=()=>{if(index<pages.length-1){index++;animate()}};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;show()});
+search.oninput=()=>{query=search.value.trim();renderTOC()};
+document.addEventListener("keydown",e=>{if(document.activeElement===search||e.altKey||e.ctrlKey||e.metaKey||tab!=="reader")return;if(e.key==="ArrowRight"&&index<pages.length-1){index++;animate()}if(e.key==="ArrowLeft"&&index>0){index--;animate()}});
+show();
+</script></body></html>
