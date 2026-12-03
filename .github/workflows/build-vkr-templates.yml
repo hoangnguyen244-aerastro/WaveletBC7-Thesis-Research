@@ -1,0 +1,50 @@
+name: Build Russian five-chapter VKR Word templates
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/build_vkr_templates.py'
+      - '.github/workflows/build-vkr-templates.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install document generator
+        run: python -m pip install 'python-docx==1.2.0'
+      - name: Create all six Word templates
+        run: python tools/build_vkr_templates.py
+      - name: Verify genuine DOCX files and section styles
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from docx import Document
+          all_files=sorted(Path("05_Thesis/Templates").glob("*.docx"))
+          assert len(all_files)==6, all_files
+          for p in all_files:
+              d=Document(p)
+              assert len(d.sections)==3
+              assert d.styles["Normal"].font.size.pt==14
+              assert abs(d.sections[0].left_margin.cm-3)<0.05
+              assert abs(d.sections[0].right_margin.cm-1.5)<0.05
+              print("Valid",p.name,p.stat().st_size,"bytes")
+          PY
+      - name: Commit generated templates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 05_Thesis/Templates/*.docx
+          if git diff --cached --quiet; then
+            echo "No template changes"
+          else
+            git commit -m "Generate editable VKR Word templates from Pamyatka requirements"
+            git push
+          fi
