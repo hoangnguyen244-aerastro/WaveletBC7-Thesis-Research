@@ -18,7 +18,7 @@ with (ROOT / "01_Literature" / "references.csv").open(newline="", encoding="utf-
 
 REF_COLUMNS = ["Reference_ID", "Authors", "Title", "Year", "Language", "Publication",
                "DOI", "URL", "Topic", "Thesis_Chapters", "Verification_Status",
-               "EDN", "Reading_Status", "Notes"]
+               "EDN", "Reading_Status", "Notes", "PDF_URL", "Folder_Path", "Local_PDF_Path", "Access_Type", "License_Notes", "Source_Checked_On"]
 sheets = [
     ("00_Dashboard", [
         ["WAVELET-BC7 — SCIENTIFIC REFERENCE DASHBOARD", ""],
@@ -27,7 +27,9 @@ sheets = [
         ["Publisher links known", str(sum(r["Verification_Status"]=="publisher_link_known" for r in source))],
         ["Fully verified", str(sum(r["Verification_Status"]=="verified_full" for r in source))],
         ["Needs verification", str(sum(r["Verification_Status"]=="candidate_needs_verification" for r in source))],
+        ["PDF archived locally", str(sum(bool(r.get("Local_PDF_Path")) for r in source))],
         ["IMPORTANT", "Candidate rows are not approved thesis citations."],
+        ["Library index", "01_Literature/READ_ME_FIRST.md"],
         ["Research evidence", "See 04_Experiments/V3_Results/EVIDENCE_INDEX.md"],
     ]),
     ("01_References", [REF_COLUMNS] + [[r.get(k, "") for k in REF_COLUMNS] for r in source]),
