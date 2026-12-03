@@ -1,0 +1,60 @@
+{
+  "licensed_pdfs": [
+    {
+      "id": "EN-016",
+      "title": "PyWavelets: A Python Package for Wavelet Analysis",
+      "source": "https://joss.theoj.org/papers/10.21105/joss.01237.pdf",
+      "doi": "10.21105/joss.01237",
+      "license": "CC BY 4.0",
+      "publisher": "JOSS",
+      "local": "01_Literature/English/06_Scientific_Software/EN-016.pdf",
+      "sha256": "d0be0dfc6d5dad94a4b991dab9d8304a111de9eabffc4a63ac88e0f5ac7742f2",
+      "size": 133658
+    },
+    {
+      "id": "EN-019",
+      "title": "Ten Simple Rules for Reproducible Computational Research",
+      "source": "https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1003285&type=printable",
+      "doi": "10.1371/journal.pcbi.1003285",
+      "license": "CC BY",
+      "publisher": "PLOS",
+      "local": "01_Literature/English/06_Scientific_Software/EN-019.pdf",
+      "sha256": "35648a3880bdd8bf30e8212a3847b7bd35f504ee5ccbd1ad3856d206acd181db",
+      "size": 131527
+    },
+    {
+      "id": "EN-020",
+      "title": "Best Practices for Scientific Computing",
+      "source": "https://journals.plos.org/plosbiology/article/file?id=10.1371/journal.pbio.1001745&type=printable",
+      "doi": "10.1371/journal.pbio.1001745",
+      "license": "CC BY",
+      "publisher": "PLOS",
+      "local": "01_Literature/English/06_Scientific_Software/EN-020.pdf",
+      "sha256": "8e85cf1b7bc9738f152e16709105b8951cecbe8621b55933d17ecdf63f75ea47",
+      "size": 183769
+    },
+    {
+      "id": "EN-022",
+      "title": "Ten Simple Rules for Taking Advantage of Git and GitHub",
+      "source": "https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1004947&type=printable",
+      "doi": "10.1371/journal.pcbi.1004947",
+      "license": "CC BY",
+      "publisher": "PLOS",
+      "local": "01_Literature/English/06_Scientific_Software/EN-022.pdf",
+      "sha256": "f62d62b5a1c3c0480c01894536607d777e53e11c5f2125a533d6e94519d8c6db",
+      "size": 614398
+    },
+    {
+      "id": "EN-023",
+      "title": "Ten Simple Rules for Making Research Software More Robust",
+      "source": "https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1005412&type=printable",
+      "doi": "10.1371/journal.pcbi.1005412",
+      "license": "CC BY",
+      "publisher": "PLOS",
+      "local": "01_Literature/English/06_Scientific_Software/EN-023.pdf",
+      "sha256": "002081be65fbd42c0356d3e49ac7f49fa6202f566f50341481ead22d3cce78b2",
+      "size": 1212928
+    }
+  ],
+  "rights": "CC BY: retain attribution, DOI and original source; files here are unmodified."
+}
