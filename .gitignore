@@ -1,0 +1,13 @@
+# Never store temporary or personal research files in the repository
+~$*.xlsx
+*.tmp
+*.bak
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+*.key
+*.pem
+.DS_Store
+Thumbs.db
+# Manuscripts and raw licensed article PDFs should be reviewed before publishing.
