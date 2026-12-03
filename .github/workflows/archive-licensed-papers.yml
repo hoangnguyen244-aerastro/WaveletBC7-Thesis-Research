@@ -1,0 +1,34 @@
+name: Archive six Creative Commons research PDFs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/download_licensed_papers.py'
+      - '.github/workflows/archive-licensed-papers.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch and verify published CC-BY PDFs
+        run: python tools/download_licensed_papers.py
+      - name: Commit only successfully downloaded, correctly licensed PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 01_Literature/references.csv 01_Literature/PDF_ARCHIVE_MANIFEST.json 01_Literature/English/
+          if git diff --cached --quiet; then
+            echo "No PDF downloaded"
+          else
+            git commit -m "Archive permitted CC BY articles with source DOI and SHA256"
+            git push
+          fi
