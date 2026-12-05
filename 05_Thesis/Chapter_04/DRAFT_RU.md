@@ -74,3 +74,18 @@
 Важное ограничение учёта времени: кандидатные изображения кодируются **полностью и заранее**. Поэтому текущий код измеряет затраты на демонстрацию и точное сравнение, но **не подтверждает** ускорение BC7 по отношению к обычному однократному кодированию. GitHub-hosted Windows runner не является фиксированной лабораторной PC-системой; будущий benchmark требует отдельных запусков на известном железе с повторениями.
 
 Сведения о запуске и интерпретации см. [AWG v0 pilot protocol](../../04_Experiments/AWG_V0/PROTOCOL_RU.md).
+
+
+## 4.10. Реальный полноразмерный benchmark AWG-BC7 v1
+
+Разработан C++ native block-level encoder [`awg_block.cpp`](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/native/awg_v1/awg_block.cpp) и Python-тестовый runner [`run_awg_v1.py`](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/scripts/run_awg_v1.py), который не изменяет PNG-оригиналы и оценивает качество по исходному RGB. С помощью BC7-библиотеки bc7enc (MIT, commit `b9438627...`) каждый 4×4 блок преобразуется в обычные 128 бит. Используемый encoder на текущем этапе поддерживает только часть допустимых BC7 modes.
+
+Эксперимент охватывает все 120 текстур 1024×1024, находящихся в [`resources/textures/train/albedo`](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/tree/main/resources/textures/train/albedo), по 20 в каждой из шести категорий. Сохраняется старый hash-based split 72/24/24 по исходным файлам, чтобы исключить прямое повторение одного image_id между обозначенными подвыборками. Однако общая независимость происхождения текстур не доказана, а test subset раньше использовался в V3.
+
+Регистрируются SSE, MSE, PSNR, SSIM, MAE, число вызовов block-encoder, число выбранных небазовых блоков, время кодирования в C++, payload BC7 8 bpp и SHA256 оригинальных PNG. Процесс Python чтения PNG, сохранение DDS и итоговый offline подсчёт качества **не входят** в измеряемое `encode_ms_median`; wavelet-анализ и обязательное декодирование для выбора кандидата включаются. Для основного CI-протокола предусматриваются один прогрев и два измерения кодирования, медиана которых используется как описательный показатель.
+
+[Workflow для всей коллекции](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/workflows/awg-v1-120.yml) параллелит шесть материальных групп и предусматривает строгую автоматическую проверку 480 наблюдений. Это измерение на GitHub-hosted Ubuntu CPU, **не** замена лабораторного CPU/GPU-бенчмарка на фиксированной пользовательской машине.
+
+Проведена отдельная проверка [Microsoft DirectXTex texconv](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/47479593682) на Windows. Для четырёх вариантов BC7 DDS 1024×1024 независимые декодеры выдали **полностью совпадающие RGB-пиксели**, что подтверждает корректность формата для проверенных примеров.
+
+Полный научный протокол, список ограничений и необходимые будущие ablations описаны в [протоколе AWG-BC7 v1](../../04_Experiments/AWG_V1/PROTOCOL_120_RU.md). Ни один результат CPU/VRAM, не полученный экспериментально, здесь не заявляется.

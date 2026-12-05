@@ -49,3 +49,13 @@ Repository hiện Public; trước khi viết thêm chi tiết có thể đăng 
 - [📊 **AWG v0: đã có kết quả chạy Windows kiểm chứng (synthetic-only)**](../04_Experiments/AWG_V0/SYNTHETIC_2026-12-05_REPORT_RU.md)
 
 - [📊 Kiểm thử AWG trên 6 texture train và bằng chứng SHA256](../04_Experiments/AWG_V0/TRAIN_CROP_2026-12-05_REPORT_RU.md)
+
+
+## AWG v1 · Native encoder 1024×1024
+
+- [Научный протокол benchmark всех 120 исходных текстур](../04_Experiments/AWG_V1/PROTOCOL_120_RU.md)
+- [План абляционных сравнений без логической подмены эффектов Wavelet и fast codec](../04_Experiments/AWG_V1/ABLATION_PLAN_RU.md)
+- [Исходный C++ block-level encoder](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/native/awg_v1/awg_block.cpp)
+- [Windows crosscheck с Microsoft DirectXTex — успешен](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/47479593682)
+
+Замеры проводятся на GitHub-hosted CPU. Возможные отличия от пользовательского ПК, авторская лицензия bc7enc и отсутствие подтверждённой patent novelty отмечены в протоколе.
