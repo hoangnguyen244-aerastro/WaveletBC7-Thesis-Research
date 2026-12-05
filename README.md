@@ -1,3 +1,14 @@
+## 🔬 ĐÃ CHẠY AWG-BC7 — kết quả BC7 thực tế có thể kiểm chứng
+
+- **[📊 Báo cáo AWG trên 6 nhóm texture TRAIN (tiếng Nga)](04_Experiments/AWG_V0/TRAIN_CROP_2026-12-05_REPORT_RU.md)**
+- **[📊 Báo cáo AWG trên 4 ảnh tổng hợp (tiếng Nga)](04_Experiments/AWG_V0/SYNTHETIC_2026-12-05_REPORT_RU.md)**
+- **[🧪 Bằng chứng thô CSV, DDS, PNG và SHA256](04_Experiments/AWG_V0/EVIDENCE_INDEX.md)**
+- **[📘 Chương 5 cập nhật số liệu đã kiểm toán](05_Thesis/Chapter_05/DRAFT_RU.md)**
+
+**Lưu ý:** Đây là hai lượt kiểm tra kỹ thuật, không phải benchmark độc lập hoặc chứng minh tăng tốc. BC7 vẫn 8 bpp. Các kết quả và giới hạn đều được ghi rõ trong nguồn.
+
+---
+
 # WaveletBC7 — Thesis Research · Магистерская диссертация
 
 **Официальная зарегистрированная тема (не изменять):**  
