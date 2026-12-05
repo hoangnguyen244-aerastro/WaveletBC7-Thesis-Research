@@ -6,7 +6,7 @@ No PDFs are copied unless their redistribution license is separately checked.
 Run python tools/expand_literature_crossref.py .
 """
 from __future__ import annotations
-import csv, json, os, re, time, urllib.parse, urllib.request, unicodedata
+import csv, json, os, re, time, urllib.parse, urllib.request, urllib.error, unicodedata
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -49,12 +49,20 @@ TYPE={"journal-article","proceedings-article"}
 TITLE_LENGTH=12
 def fetch(query):
  url="https://api.crossref.org/works?"+urllib.parse.urlencode({
-    "query.title":query,"rows":35,"select":"DOI,title,type,author,container-title,published,published-print,published-online,URL,abstract,is-referenced-by-count,subtype",
+    "query.title":query,"rows":25,
     "filter":"until-pub-date:"+MAX_DATE
  })
  req=urllib.request.Request(url,headers={"User-Agent":"WaveletBC7-Thesis-Library/1.0 (academic metadata research; https://github.com/hoangnguyen244-aerastro/WaveletBC7-Thesis-Research)","Accept":"application/json"})
- with urllib.request.urlopen(req,timeout=40) as r:
-  return json.load(r)["message"]["items"]
+ for attempt in range(4):
+  try:
+   with urllib.request.urlopen(req,timeout=45) as r:
+    return json.load(r)["message"]["items"]
+  except urllib.error.HTTPError as ex:
+   detail=ex.read(420).decode("utf-8","replace")
+   if ex.code not in (429,503) or attempt==3: raise RuntimeError(f"Crossref status={ex.code} query={query}: {detail}")
+   wait=15*(attempt+1)
+   print(f"Crossref rate limit for {query}; retry after {wait}s",flush=True)
+   time.sleep(wait)
 def year_of(v):
  for k in ("published","published-print","published-online"):
   try:return int(v[k]["date-parts"][0][0])
@@ -111,7 +119,7 @@ def main():
    known.add(doi);seen_titles.add(title);additions.append(r);accepted+=1
   queries.append({"query":query,"accepted":accepted})
   print("SEARCH",query,"accepted",accepted,"scholarly",count_scholarly(),flush=True)
-  time.sleep(0.35)
+  time.sleep(2.0)
  if count_scholarly()<TARGET_SCHOLARLY:
   print("BELOW TARGET: records missing; do not pad with unverified references",flush=True)
   # Do not destroy old references if remote API quota was exhausted.
