@@ -1,0 +1,108 @@
+{
+  "source": "https://api.crossref.org/works",
+  "metadata_api": "publisher deposited; not full paper verification",
+  "date": "2026-12-05",
+  "initial_count": 31,
+  "new_scholarly": 0,
+  "scientific_count": 27,
+  "total_register": 31,
+  "queries": [
+    {
+      "query": "texture compression",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "query": "block texture compression",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "adaptive scalable texture compression",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "query": "neural texture compression",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "GPU texture compression",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "random access texture compression",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "query": "wavelet image compression",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "wavelet multiresolution analysis",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "wavelet transform coding image",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "discrete wavelet image compression",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "query": "adaptive wavelet thresholding image",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "wavelet shrinkage image denoising",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "query": "wavelet edge preserving image denoising",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "wavelet soft threshold image",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "query": "image quality structural similarity",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "query": "perceptual image quality assessment",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "gradient magnitude image quality",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "compressed image quality assessment",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "wavelet texture classification",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "query": "texture features image classification",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "edge detection image Sobel",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "bootstrap confidence interval paired experiments",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "query": "model selection bias validation test",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "query": "reproducible computational experiments software",
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  ],
+  "caution": "Do not cite new entries as fully read or confirmed novel. Academic relevance title-screened only."
+}
