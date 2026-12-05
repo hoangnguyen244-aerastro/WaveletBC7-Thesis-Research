@@ -84,3 +84,12 @@ So sánh cùng chính sách BC7 fast/full cho thấy **soft-threshold làm giả
 - [CSV, provenance và SHA256 từ Windows đã lưu lâu dài](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/tree/main/evidence/awg_v1b_windows_smoke)
 
 Đây chỉ là kiểm thử phần mềm Windows với 1 ảnh, không cộng gộp thời gian Windows với Ubuntu.
+
+
+## AWG v2: ngân sách mã hóa BC7 và so sánh Pareto
+
+- [Giao thức nghiên cứu tiếng Nga, công thức toán và 13 phương án](../04_Experiments/AWG_V2/PROTOCOL_PARETO_RU.md)
+- [C++ native encoder AWG v2](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/native/awg_v2/awg_block_v2.cpp)
+- [Workflow nghiên cứu 72 train × 13 cách chọn khối](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/workflows/awg-v2-train-pareto.yml)
+
+V2 bảo tồn pixel gốc, phân phối ngân sách mã hóa khối theo Wavelet hoặc các đối chứng sai số/phương sai/ngẫu nhiên. Chỉ khi benchmark xác minh được mới chọn phiên bản Pareto phù hợp.
