@@ -1,13 +1,13 @@
 # 📚 Thư viện khoa học — Wavelet–BC7
 
-**91 tài liệu học thuật đang hoạt động**, 4 nguồn kỹ thuật, 5 PDF được lưu, 8 bản ghi loại khỏi bibliograpy vì trùng/ngoài phạm vi.
+**92 tài liệu học thuật đang hoạt động**, 6 nguồn kỹ thuật, 5 PDF được lưu, 8 bản ghi loại khỏi bibliograpy vì trùng/ngoài phạm vi.
 
 **Lưu ý:** Con số tài liệu học thuật là *số bản ghi liên quan được chọn lọc sơ bộ*, không phải số bài đã đọc sâu hay đã kiểm tra đủ nội dung. Các trạng thái \`crossref_metadata_screened\` chỉ có nghĩa DOI/title/venue do Crossref cung cấp.
 
 ## Mở từng thư mục theo chủ đề
 
 - [📂 English/00 To Verify — 9 bài](English/00_To_Verify/README.md)
-- [📂 English/01 Texture BC7 — 26 bài](English/01_Texture_BC7/README.md)
+- [📂 English/01 Texture BC7 — 27 bài](English/01_Texture_BC7/README.md)
 - [📂 English/02 Wavelet Math — 27 bài](English/02_Wavelet_Math/README.md)
 - [📂 English/03 Adaptive Threshold — 8 bài](English/03_Adaptive_Threshold/README.md)
 - [📂 English/04 Image Quality — 5 bài](English/04_Image_Quality/README.md)
@@ -17,7 +17,7 @@
 - [📂 Russian/00 To Verify — 3 bài](Russian/00_To_Verify/README.md)
 - [📂 Russian/01 Wavelet Imaging — 2 bài](Russian/01_Wavelet_Imaging/README.md)
 - [📂 Russian/02 Wavelet Math — 1 bài](Russian/02_Wavelet_Math/README.md)
-- [📂 Technical Standards — 4 bài](Technical_Standards/README.md)
+- [📂 Technical Standards — 6 bài](Technical_Standards/README.md)
 
 ## Mở nhanh
 
