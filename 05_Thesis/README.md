@@ -75,3 +75,12 @@ Repository hiện Public; trước khi viết thêm chi tiết có thể đăng 
 [📊 Báo cáo kiểm thử ablation 72 ảnh full-resolution](../04_Experiments/AWG_V1/ABLATION_TRAIN72_RU.md) · [360 dòng CSV](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/evidence/awg_v1b_train72/raw_results_train72.csv).
 
 So sánh cùng chính sách BC7 fast/full cho thấy **soft-threshold làm giảm PSNR trung bình 6,3211 dB** trên 72 train texture và tăng chi phí mã hóa. Đây là kết quả phát triển mang tính phủ định đối với công thức hiện tại; không gọi là kiểm thử độc lập.
+
+
+## Windows PC / MSVC — kiểm thử chạy được
+
+- [PowerShell chạy benchmark AWG-BC7 tại PC Windows](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/scripts/run_awg_v1_windows.ps1)
+- [CI Windows đã compile và đo thành công một ảnh Brick 1024×1024](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/47480476926)
+- [CSV, provenance và SHA256 từ Windows đã lưu lâu dài](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/tree/main/evidence/awg_v1b_windows_smoke)
+
+Đây chỉ là kiểm thử phần mềm Windows với 1 ảnh, không cộng gộp thời gian Windows với Ubuntu.

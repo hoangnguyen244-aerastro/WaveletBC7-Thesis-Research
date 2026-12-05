@@ -89,3 +89,12 @@
 Проведена отдельная проверка [Microsoft DirectXTex texconv](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/47479593682) на Windows. Для четырёх вариантов BC7 DDS 1024×1024 независимые декодеры выдали **полностью совпадающие RGB-пиксели**, что подтверждает корректность формата для проверенных примеров.
 
 Полный научный протокол, список ограничений и необходимые будущие ablations описаны в [протоколе AWG-BC7 v1](../../04_Experiments/AWG_V1/PROTOCOL_120_RU.md). Ни один результат CPU/VRAM, не полученный экспериментально, здесь не заявляется.
+
+
+## 4.11. Дополнительная проверка блокового энкодера в среде Windows/MSVC
+
+Для подготовки к воспроизводимому исследованию на ПК создан [PowerShell-скрипт запуска](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/scripts/run_awg_v1_windows.ps1). Он фиксирует upstream-код bc7enc по SHA `b9438627...`, поддерживает сборку с Visual Studio C++ 2026 или 2022 и запускает тот же native C++-код на оригинальных PNG без изменения исходников.
+
+Проведена [успешная CI-проверка Windows/MSVC, run 47480476926](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/47480476926) на **одной** исходной обучающей текстуре `brick_07`, разрешение 1024×1024, пять режимов кодирования. Проверка подтвердила возможность компиляции MSVC, вычисления результатов и выполнение ограничения `SSE_{routed\_exact}≤SSE_{baseline}` в независимом Windows-окружении. Исходные данные эксперимента (5 строк CSV, provenance, SHA256 бинарника и настройки) [архивированы в GitHub](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/tree/main/evidence/awg_v1b_windows_smoke) после отдельного аудита исходного PNG.
+
+**Статус:** только инженерный smoke с **одним измерением без прогрева**, не сравнительный benchmark на фиксированном аппаратном ПК. Цифры времени Windows и Ubuntu из разных раннеров нельзя непосредственно объединять или использовать для доказательства ускорения между платформами.
