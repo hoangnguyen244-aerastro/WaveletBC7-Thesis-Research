@@ -1,0 +1,45 @@
+name: Build linked Russian working manuscript DOCX
+on:
+  push:
+    branches: [main]
+    paths:
+      - '05_Thesis/**/DRAFT_RU.md'
+      - 'tools/build_working_manuscript.py'
+      - '.github/workflows/build-working-manuscript.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install python-docx==1.2.0
+      - name: Export draft manuscript and linked DOI references
+        run: python tools/build_working_manuscript.py
+      - name: Verify the manuscript's main formatting and source presence
+        run: |
+          python - <<'PY'
+          from docx import Document
+          from pathlib import Path
+          p=Path("05_Thesis/Word_Drafts/WaveletBC7_Working_Manuscript_RU.docx")
+          d=Document(p)
+          txt="\n".join(z.text for z in d.paragraphs)
+          for i in range(1,6):assert "ГЛАВА "+str(i) in txt
+          assert "ИССЛЕДОВАНИЕ ВЛИЯНИЯ" in txt
+          assert d.styles["Normal"].font.size.pt==14
+          assert abs(d.sections[0].left_margin.cm-3)<0.05
+          print("VALIDATED",len(d.paragraphs),"paragraphs, bytes",p.stat().st_size)
+          PY
+      - name: Archive current working manuscript to repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 05_Thesis/Word_Drafts/WaveletBC7_Working_Manuscript_RU.docx
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Sync five-chapter Russian Word working manuscript from source drafts"
+          git push
