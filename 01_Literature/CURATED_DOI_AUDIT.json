@@ -1,0 +1,14 @@
+{
+  "seed_dois": 21,
+  "added": 12,
+  "excluded_ids": {
+    "EN-058": "seismology not image/texture compression",
+    "EN-061": "biomedical evoked potentials not texture",
+    "EN-062": "irregular abstract wavelet not applied RGB compression",
+    "EN-081": "watermarking distinct primary task",
+    "EN-042": "texture segmentation in video unrelated BC7"
+  },
+  "total_records": 101,
+  "active_scholarly": 92,
+  "notes": "Publisher DOI metadata; not all papers fully read."
+}
