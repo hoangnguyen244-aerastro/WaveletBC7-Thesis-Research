@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '01_Literature/references.csv'
+      - 'tools/build_reading_room.py'
       - 'tools/build_excel.py'
       - '.github/workflows/build-literature-excel.yml'
   workflow_dispatch:
@@ -25,11 +26,13 @@ jobs:
         run: python tools/check_reference_register.py
       - name: Generate synchronized Excel file
         run: python tools/build_excel.py
-      - name: Commit generated Excel workbook only when changed
+      - name: Build topic folders, source pages and library index
+        run: python tools/build_reading_room.py
+      - name: Commit generated Excel workbook and library indexes only when changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add 01_Literature/WaveletBC7_Literature_Matrix.xlsx
+          git add 01_Literature/WaveletBC7_Literature_Matrix.xlsx 01_Literature/READ_ME_FIRST.md 01_Literature/English/ 01_Literature/Russian/ 01_Literature/Technical_Standards/
           if git diff --cached --quiet; then
             echo "Excel workbook already synchronized"
           else
