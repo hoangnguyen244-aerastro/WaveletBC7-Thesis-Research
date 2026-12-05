@@ -1,24 +1,37 @@
-# 📖 Wavelet–BC7 · Магистерская диссертация — рабочие тексты
+# 📖 Диссертация Wavelet–BC7 · Bản thảo học thuật mới (05.12.2026)
 
-**Официальная тема:** ИССЛЕДОВАНИЕ ВЛИЯНИЯ АДАПТИВНОЙ ВЕЙВЛЕТ-ПРЕДОБРАБОТКИ НА КАЧЕСТВО БЛОЧНОГО СЖАТИЯ ТЕКСТУР BC7
+**Tên đăng ký giữ nguyên:** ИССЛЕДОВАНИЕ ВЛИЯНИЯ АДАПТИВНОЙ ВЕЙВЛЕТ-ПРЕДОБРАБОТКИ НА КАЧЕСТВО БЛОЧНОГО СЖАТИЯ ТЕКСТУР BC7
 
-## Đọc nội dung đã viết (tiếng Nga)
+> Bản thảo sau rà soát hướng thuật toán mới, **không phụ thuộc mã nguồn V3**. Chưa phải luận văn cuối cùng hoặc sáng chế được chứng nhận.
 
-- [ВВЕДЕНИЕ — bản thảo mở đầu](Introduction/DRAFT_RU.md)
-- [ГЛАВА 1 — Tổng quan texture, BC7, Wavelet](Chapter_01/DRAFT_RU.md)
-- [ГЛАВА 2 — Lý thuyết, công thức toán](Chapter_02/DRAFT_RU.md)
-- [ГЛАВА 3 — Thuật toán Adaptive Haar V3](Chapter_03/DRAFT_RU.md)
-- [ГЛАВА 4 — Phương pháp thực nghiệm và tái lập](Chapter_04/DRAFT_RU.md)
-- [ГЛАВА 5 — Khung phân tích kết quả, chưa có số chưa kiểm chứng](Chapter_05/DRAFT_RU.md)
-- [Đề cương năm chương](Outline/OUTLINE_RU.md)
-- [Mẫu Word VKR theo Памятка](Templates/FORMAT_REQUIREMENTS_FROM_PAMYATKA.md)
+## Mở từng chương tiếng Nga
 
-**Tình trạng:** Đây là các bản thảo khoa học ban đầu, không phải luận văn cuối cùng 75 trang đã được duyệt. Mọi nhận định đều được gắn với nguồn hoặc mã nguồn; không phát minh số liệu. Để dùng trong Word, chuyển nội dung sang mẫu VKR và kiểm tra ГОСТ, công thức, trích dẫn theo số thứ tự.
+- [ВВЕДЕНИЕ — Mục tiêu nghiên cứu thuật toán lai Wavelet–BC7](Introduction/DRAFT_RU.md)
+- [ГЛАВА 1 — Tổng quan, prior art, QuickBC7 (2026), BC7 cố định 8 bpp](Chapter_01/DRAFT_RU.md)
+- [ГЛАВА 2 — Lý thuyết DWT, rate–distortion–time, mô hình sai số](Chapter_02/DRAFT_RU.md)
+- [ГЛАВА 3 — Giả thuyết thuật toán thích nghi mới, lựa chọn khối](Chapter_03/DRAFT_RU.md)
+- [ГЛАВА 4 — Kiến trúc dự kiến và protocol benchmark PC](Chapter_04/DRAFT_RU.md)
+- [ГЛАВА 5 — Khung kiểm nghiệm, Pareto, ablation và kết quả chưa có](Chapter_05/DRAFT_RU.md)
+- [Đề cương năm chương đang chờ giảng viên phê duyệt](Outline/OUTLINE_RU.md)
 
-## Kiểm chứng được gì?
+## Tài liệu nghiên cứu hỗ trợ
 
-[5 ghi chú đọc sâu](../01_Literature/Reading_Notes/) · [Ma trận tài liệu 85+](../01_Literature/READ_ME_FIRST.md) · [Đối chiếu toán học với Python](../02_Theory/CODE_VERIFIED_MATHEMATICAL_ANALYSIS_RU.md) · [V3 chứng cứ](../04_Experiments/V3_Results/EVIDENCE_INDEX.md).
+- [Kiểm toán học thuật và lý do đổi định hướng](SCIENTIFIC_AUDIT_AND_RESEARCH_DIRECTION_RU.md)
+- [Lý thuyết và giả thuyết thuật toán](../02_Theory/NEW_ALGORITHM_HYPOTHESIS_RU.md)
+- [Chương thực nghiệm: benchmark PC](../04_Experiments/V4_BENCHMARK_PROTOCOL_RU.md)
+- [Prior art khoa học và bằng sáng chế](../01_Literature/Patent_Landscape/PRIOR_ART_RU.md)
+- [Thư viện khoa học với DOI](../01_Literature/READ_ME_FIRST.md)
+- [Mẫu Word VKR và yêu cầu Памятка](Templates/FORMAT_REQUIREMENTS_FROM_PAMYATKA.md)
+- [Tải bản Word tổng hợp sau cập nhật](Word_Drafts/WaveletBC7_Working_Manuscript_RU.docx)
 
-## Còn phải làm gì?
+## Giữ nguyên bằng chứng thí nghiệm V3
 
-Xác minh toàn văn nhiều nguồn, đọc thêm tài liệu tiếng Nga eLIBRARY.RU, kiểm toán CSV V3, bổ sung phép tính và hình thật, kiểm tra template khoa CNTT, tích hợp vào Word cuối cùng và xin cô phê duyệt.
+- [Lưu trữ bản thảo cũ trước cải tiến](Archive/V3_2026-12-05/)
+- [Đối chiếu toán học riêng theo mã V3](../02_Theory/CODE_VERIFIED_MATHEMATICAL_ANALYSIS_RU.md)
+- [Mục lục evidence của V3](../04_Experiments/V3_Results/EVIDENCE_INDEX.md)
+
+**Không được trình bày V4 đã hoàn thành**: chưa triển khai code mới, chưa có benchmark V4, chưa chứng minh patent novelty, chưa đạt 100×. Mọi con số trong Chương 5 được giữ trống đến khi kiểm toán thực nghiệm.
+
+## Vấn đề bảo mật quan trọng
+
+Repository hiện Public; trước khi viết thêm chi tiết có thể đăng ký sáng chế phải xử lý chiến lược nộp đơn và quyền công bố cùng chuyên gia. Việc chuyển sang Private không đảo ngược tình trạng công khai đã xảy ra.

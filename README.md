@@ -1,82 +1,51 @@
-## 📖 TIẾP TỤC LUẬN VĂN / ЧИТАТЬ ДИССЕРТАЦИЮ
+# WaveletBC7 — Thesis Research · Магистерская диссертация
 
-- **[📄 BẢN WORD TIẾNG NGA: mở bản thảo năm chương](05_Thesis/Word_Drafts/WaveletBC7_Working_Manuscript_RU.docx)** — có liên kết DOI; chưa phải bản luận văn hoàn chỉnh được duyệt.
-- **[📖 ĐỌC TỪNG CHƯƠNG / ВВЕДЕНИЕ + ГЛАВЫ 1–5](05_Thesis/README.md)** — đọc trực tiếp trên GitHub.
-- **[📚 THƯ VIỆN KHOA HỌC: 91 bản ghi học thuật được sàng lọc sơ bộ](01_Literature/READ_ME_FIRST.md)** — phân thư mục theo chủ đề, DOI và nguồn toàn văn khi có quyền truy cập.
-- **[📊 MA TRẬN EXCEL](01_Literature/WaveletBC7_Literature_Matrix.xlsx)** — cập nhật từ CSV bằng GitHub Actions.
-- **[🧮 CÔNG THỨC ĐỐI CHIẾU VỚI MÃ PYTHON](02_Theory/CODE_VERIFIED_MATHEMATICAL_ANALYSIS_RU.md)** — tránh viết sai thuật toán thực tế.
+**Официальная зарегистрированная тема (не изменять):**  
+**ИССЛЕДОВАНИЕ ВЛИЯНИЯ АДАПТИВНОЙ ВЕЙВЛЕТ-ПРЕДОБРАБОТКИ НА КАЧЕСТВО БЛОЧНОГО СЖАТИЯ ТЕКСТУР BC7**
 
-**Tình trạng:** 91 bản ghi học thuật đang hoạt động (không đồng nghĩa 91 bài đã đọc toàn văn), 4 nguồn kỹ thuật, 5 PDF lưu hợp lệ, 8 bản ghi trùng/ngoài phạm vi đã loại. Tám ghi chú nghiên cứu đã viết (một số dựa trên abstract/metadata, không phải toàn văn); các chương là bản thảo nghiên cứu, chưa hoàn tất luận văn.
+## 🛑 Patent/IP warning — Chú ý quyền sáng chế
+
+**Repository đang PUBLIC** (kiểm tra 05.12.2026). Công bố chi tiết kỹ thuật trước khi nộp đơn có thể ảnh hưởng đến tính mới tại nhiều nước. Nếu muốn xem xét đăng ký sáng chế: **Settings → General → Danger Zone → Change visibility → Private**, đồng thời tham khảo chuyên gia sở hữu trí tuệ. Việc chuyển chế độ sau này **không xóa** lịch sử đã từng công bố. Xem [WIPO: patent FAQs](https://www.wipo.int/en/web/patents/faq_patents).
+
+## 📖 BẮT ĐẦU ĐỌC (chỉ một cú nhấp)
+
+1. **[📄 Word — bản thảo luận văn tiếng Nga, năm chương](05_Thesis/Word_Drafts/WaveletBC7_Working_Manuscript_RU.docx)**
+2. **[📚 Đọc từng chương trực tuyến, tài liệu và công thức](05_Thesis/README.md)**
+3. **[📑 Đọc bản rà soát và định hướng học thuật mới](05_Thesis/SCIENTIFIC_AUDIT_AND_RESEARCH_DIRECTION_RU.md)**
+4. **[📚 Thư viện 92 bản ghi học thuật + 6 nguồn kỹ thuật](01_Literature/READ_ME_FIRST.md)** — xem DOI, nguồn, giấy phép và tình trạng xác minh
+5. **[📊 Ma trận Excel tài liệu](01_Literature/WaveletBC7_Literature_Matrix.xlsx)**
+6. **[🔬 Kế hoạch benchmark trên PC](04_Experiments/V4_BENCHMARK_PROTOCOL_RU.md)**
+7. **[📐 Mô hình toán học và thuật toán đề xuất](02_Theory/NEW_ALGORITHM_HYPOTHESIS_RU.md)** — nghiên cứu đề xuất, **chưa có kết quả kiểm thử V4**
+8. **[⚖️ Sáng chế và prior art (đang khảo sát)](01_Literature/Patent_Landscape/PRIOR_ART_RU.md)**
+9. **[📝 Mẫu Word theo Памятка](05_Thesis/Templates/FORMAT_REQUIREMENTS_FROM_PAMYATKA.md)**
+
+**Trạng thái khoa học thực tế:** 92 bản ghi học thuật *được sàng lọc sơ bộ*, không phải 92 bài đã đọc sâu; các PDF trong repo chỉ gồm những file có quyền chia sẻ. Thiết kế V4 mới là giả thuyết và yêu cầu; chưa được thực nghiệm, chưa kiểm tra patent freedom-to-operate. V3 là thí nghiệm pilot lịch sử.
+
+## Hai repository đảm nhiệm hai vai trò
+
+| Repo | Vai trò |
+|---|---|
+| [WaveletBC7-Thesis-Research](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Thesis-Research) | Tài liệu, lý thuyết, prior art, bản thảo, benchmark protocol, hình/bảng |
+| [WaveletBC7-Texture-Compression](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression) | Mã nguồn, 120 texture pilot, GitHub Actions và nguyên liệu tái lập |
+
+## Bản thảo cũ và hướng nghiên cứu mới
+
+**V3** chỉ là pilot trên một tập texture, có bản sao lưu [ở đây](05_Thesis/Archive/V3_2026-12-05/). Hướng **Wavelet-guided BC7 V4** được trình bày bằng câu hỏi nghiên cứu và benchmark độc lập, không bị ràng buộc vào mã V3. Tên đề tài không thay đổi.
+
+Theo [Microsoft](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc7-format), BC7 là 128 bit/4×4 block (8 bpp): không thể giảm kích thước BC7-native 100× ở cùng resolution/mips. Tối ưu chất lượng và encode speed thuộc nhiệm vụ BC7-native; tối ưu disk storage với extra transcoding là nhiệm vụ khác.
+
+## Quy trình xử lý nguồn và dữ liệu
+
+- Metadata gốc: [references.csv](01_Literature/references.csv). Tự động đồng bộ sang Excel và chỉ mục theo từng thư mục khi commit.
+- **Không sao chép PDF chưa rõ quyền tái phân phối** vào repository công khai.
+- Trích dẫn trong Word cần kiểm tra đầy đủ metadata và đúng quy cách trường/ГОСТ.
+- Không báo cáo số liệu hoặc đặc tính “cải thiện” của thuật toán mới trước benchmark.
+- Mọi thí nghiệm phải lưu manifest, SHA256, encoder hash, CPU/GPU/memory profile và full raw CSV.
+
+## Trang đọc kiểu sách
+
+[📖 Electronic flipbook](https://hoangnguyen244-aerastro.github.io/WaveletBC7-Thesis-Research/) — nếu GitHub Pages đã được bật. **Bản trình đọc hiện có nội dung tổng quan V3 lịch sử**; các liên kết trên dẫn đến bản thảo nghiên cứu mới nhất. Khi chuyển repository sang Private, cần kiểm tra điều kiện truy cập/hiển thị GitHub Pages.
 
 ---
 
-## 🔎 TÀI LIỆU & MẪU LUẬN VĂN — mở trực tiếp / открыть
-
-- **[📚 THƯ VIỆN KHOA HỌC: tìm tên, DOI, PDF, tiếng Nga/Anh](01_Literature/READ_ME_FIRST.md)** — theo từng thư mục chủ đề, dùng được trên điện thoại.
-- **[📗 MA TRẬN EXCEL: 31 mục, đường dẫn và tình trạng PDF](01_Literature/WaveletBC7_Literature_Matrix.xlsx)**.
-- **[📝 MẪU WORD VКР TỔNG HỢP — đủ năm chương](05_Thesis/Templates/WaveletBC7_VKR_Master_Template_RU.docx)**.
-- **[📄 NĂM FILE MẪU WORD CHO TỪNG CHƯƠNG](05_Thesis/Templates/FORMAT_REQUIREMENTS_FROM_PAMYATKA.md)**.
-- **[🧾 QUY CÁCH theo Pamyatka gốc](05_Thesis/Templates/FORMAT_REQUIREMENTS_FROM_PAMYATKA.md)**.
-- **[🔐 Quyền sử dụng và checksum PDF](01_Literature/PDF_ARCHIVE_MANIFEST.json)**.
-
-**Không có nội dung luận văn hoặc số liệu thí nghiệm được bịa.** Một số tài liệu là ứng viên chưa kiểm chứng; PDF có bản quyền không được tự ý tái phân phối.
-
----
-
-# 📖 READ THE THESIS / ĐỌC LUẬN VĂN / ЧИТАТЬ ДИССЕРТАЦИЮ
-
-**[👉 Open the electronic thesis reader — Trang đọc luận văn / Электронная книга](https://hoangnguyen244-aerastro.github.io/WaveletBC7-Thesis-Research/)**
-
-If that address is not active yet: GitHub repository **Settings → Pages → Deploy from a branch → main → /docs → Save**. The reader includes a clickable table of contents, numbered page turns, search, references and figure/table navigation. **It is a scientific draft, not a fully written or approved thesis.** The site is public; do not put private content in the published docs.
-
----
-
-# WaveletBC7 — Thesis Research Workspace
-
-**Registered thesis title (do not change):**
-
-> ИССЛЕДОВАНИЕ ВЛИЯНИЯ АДАПТИВНОЙ ВЕЙВЛЕТ-ПРЕДОБРАБОТКИ НА КАЧЕСТВО БЛОЧНОГО СЖАТИЯ ТЕКСТУР BC7
-
-Master's research workspace for scientific literature, mathematical models, experimental evidence, drafts and supervisor feedback. Academic drafts are written in Russian; workflow notes may be bilingual (Vietnamese/Russian/English).
-
-## Two-repository policy
-
-| Repository | Purpose |
-| --- | --- |
-| [WaveletBC7-Texture-Compression](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression) | Source code, original textures, experiment scripts, workflows, original evidence |
-| **WaveletBC7-Thesis-Research** (this repo) | Reference matrix, research design, provenance pointers, thesis drafts, supervisor feedback |
-
-**Do not copy the full dataset, `texconv.exe`, or raw generated textures here.** Keep one source of truth for experimental inputs and code.
-
-## Research source baseline
-
-- Code branch: [`experiment/v3-independent-split-validation`](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/tree/experiment/v3-independent-split-validation)
-- Frozen code commit at workspace initialization: `565ec67ec80e1a34c68f65a6deb48647ca1d1365`
-- [Validation workflow run 44264613921](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/44264613921)
-- [Held-out test workflow run 44277231913](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/44277231913)
-
-The original 120 albedo textures are divided by deterministic material-stratified split into 72 train, 24 validation, 24 test. The 72 train images were **reserved**, not fitted on in V3. Validation and held-out test are distinct. All numerical claims must be rebuilt from original result CSV files and independently checked before use in the thesis.
-
-## Folder map
-
-- `01_Literature/` — source register, Excel matrix, reading notes, metadata verification
-- `02_Theory/` — wavelet mathematics, compression model, error analysis
-- `03_Algorithms/` — code-to-theory traceability and pseudocode notes
-- `04_Experiments/` — experimental protocol, source run pointers, proposed follow-up analyses
-- `05_Thesis/` — locked title, proposed five-chapter outline and draft placeholders
-- `06_Bibliography/` — verified bibliography export instructions and GOST checklist
-- `07_Supervisor_Feedback/` — approval history and decisions (do not upload private messages)
-- `08_Defense/` — slide and presentation planning
-- `tools/` — helper scripts for CSV checks and traceability
-
-## Reference reliability
-
-`01_Literature/references.csv` is the canonical, diff-friendly research register. Every row has an explicit verification status. **Candidate entries are not verified citations**. Do not copy metadata into the thesis bibliography until checked against publisher or library records. eLIBRARY.RU EDN is never invented.
-
-See [START_HERE.md](START_HERE.md) for workflow and [RESEARCH_STATUS.md](RESEARCH_STATUS.md) for what has and has not been proven.
-
-## Visibility / copyright
-
-**This repository is currently PUBLIC (verified 2026-12-03).** Avoid uploading unpublished personal information, supervisor correspondence, copyrighted PDFs, or private documents. GitHub connection does not provide repository privacy administration here; change repository visibility yourself in GitHub Settings if desired.
-
-No experiments are executed by this organizational repository automatically.
+Dữ liệu và cấu trúc nghiên cứu tiếp tục phát triển; việc số lượng DOI đạt mục tiêu không thay thế yêu cầu **đọc, xác minh và trích dẫn** từng công trình phù hợp.
