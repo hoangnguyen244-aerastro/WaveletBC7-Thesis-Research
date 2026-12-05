@@ -45,7 +45,7 @@ f"**{len(scholarly)} tài liệu học thuật đang hoạt động**, {len(tech
 "", "**Lưu ý:** Con số tài liệu học thuật là *số bản ghi liên quan được chọn lọc sơ bộ*, không phải số bài đã đọc sâu hay đã kiểm tra đủ nội dung. Các trạng thái \`crossref_metadata_screened\` chỉ có nghĩa DOI/title/venue do Crossref cung cấp.",
 "", "## Mở từng thư mục theo chủ đề",""]
 for folder,items in sorted(groups.items()):
- rel=Path(folder).relative_to(LIB)
+ rel=(ROOT/folder).relative_to(LIB)
  overview.append(f"- [📂 {str(rel).replace('_',' ')} — {len(items)} bài]({rel.as_posix()}/README.md)")
 overview += ["","## Mở nhanh","",
 "- [📗 Ma trận Excel — tất cả DOI, PDF, folder](WaveletBC7_Literature_Matrix.xlsx)",
