@@ -59,3 +59,12 @@ Repository hiện Public; trước khi viết thêm chi tiết có thể đăng 
 - [Windows crosscheck с Microsoft DirectXTex — успешен](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/47479593682)
 
 Замеры проводятся на GitHub-hosted CPU. Возможные отличия от пользовательского ПК, авторская лицензия bc7enc и отсутствие подтверждённой patent novelty отмечены в протоколе.
+
+
+## Kết quả AWG v1 trên toàn bộ 120 textures 1024×1024
+
+- [📊 Báo cáo khoa học tiếng Nga — kết luận và số liệu đã kiểm toán](../04_Experiments/AWG_V1/RESULTS_120_RU.md)
+- [📥 CSV 480 dòng và SHA256 đầy đủ](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/tree/main/evidence/awg_v1_120)
+- [📕 Chương 5 cập nhật kết quả v1](Chapter_05/DRAFT_RU.md)
+
+**Tình trạng:** v1 chạy được và compatible BC7. Theo dữ liệu đo, `wavelet_fast` giảm chất lượng mạnh và kém `fast_plain` cả PSNR và tốc độ; `routed_exact` chỉ tăng ~0,007 dB PSNR trong khi chạy chậm hơn. Kết quả không chứng minh tính mới sáng chế hay độ hiệu quả trên GPU.
