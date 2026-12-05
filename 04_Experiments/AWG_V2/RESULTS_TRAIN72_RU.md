@@ -59,3 +59,12 @@ AWG v1b показал ухудшение PSNR из-за непосредств�
 ## Научное продолжение
 
 Для восстановления существенного компонента **адаптивной Wavelet-предобработки** в диссертации можно исследовать не изменение RGB-сигнала, а прогнозирование *дополнительного выигрыша в SSE* от кодирования второго кандидата через Haar-ориентации, распределение частотных полос и качество предварительного блока. Необходимо сравнивать такой предиктор с error-only контролем при одинаковых K и не подгонять гиперпараметры на ранее открытом test. Потребуется новый, ранее не использовавшийся независимый набор texture assets.
+
+
+## Наглядные графики для читателя
+
+- [Диаграмма Парето: средняя PSNR vs native CPU encode time](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/evidence/awg_v2_train72/pareto_quality_time.png)
+- [Чувствительность к бюджету 10/25/50%: ΔPSNR относительно fast BC7](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/evidence/awg_v2_train72/gain_vs_upgrade_budget.png)
+- [Зафиксированные три профиля speed/balanced/quality (TRAIN selection only)](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/configs/awg_v2_pareto_profiles.json)
+
+Графики являются **описательными графиками 72 TRAIN**. Они не показывают статистические доверительные интервалы от независимых источников и не заменяют внешнюю проверку.

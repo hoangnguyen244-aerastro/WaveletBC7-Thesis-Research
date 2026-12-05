@@ -1,3 +1,14 @@
+## 📊 AWG-BC7 v2: kết quả đo Pareto dễ xem
+
+- **[📈 Đồ thị PSNR vs thời gian mã hóa trên tập train](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/evidence/awg_v2_train72/pareto_quality_time.png)**
+- **[📈 Đồ thị chất lượng khi thử 10%, 25%, 50% số khối](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/evidence/awg_v2_train72/gain_vs_upgrade_budget.png)**
+- **[📘 Báo cáo tiếng Nga: 936 lượt đo và kết luận nghiên cứu](04_Experiments/AWG_V2/RESULTS_TRAIN72_RU.md)**
+- **[📄 Bản luận văn Word đã cập nhật Chương 5](05_Thesis/Word_Drafts/WaveletBC7_Working_Manuscript_RU.docx)**
+
+Theo dữ liệu 72 train ảnh gốc, `upgrade_error_25` là phương án cân bằng tốt nhất trong các ứng viên đã thử nếu chấp nhận mất tối đa 0,5 dB PSNR trung bình. Nó **không sử dụng Wavelet**, và việc lựa chọn trên train không chứng minh tính mới hay khả năng vượt trội với những BC7 encoder khác.
+
+---
+
 ## 🔬 AWG-BC7 v2: đánh giá 936 lượt trên 72 texture TRAIN 1024×1024
 
 - [**📊 Đọc báo cáo v2 tiếng Nga — kết luận và Pareto**](04_Experiments/AWG_V2/RESULTS_TRAIN72_RU.md)

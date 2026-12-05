@@ -1,3 +1,11 @@
+## 📊 Kết quả mới nhất: AWG v2 trên 72 train textures (đã kiểm toán)
+
+[**XEM BIỂU ĐỒ PARETO**](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/evidence/awg_v2_train72/pareto_quality_time.png) · [**XEM BIỂU ĐỒ NGÂN SÁCH**](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/evidence/awg_v2_train72/gain_vs_upgrade_budget.png) · [Báo cáo Nga](../04_Experiments/AWG_V2/RESULTS_TRAIN72_RU.md) · [Ba chế độ chọn trên train](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/configs/awg_v2_pareto_profiles.json).
+
+**Kết quả:** error-only 25% khối đạt 44,747 dB/168,08 ms so với full BC7 45,164 dB/510,91 ms; các biến thể Haar Wavelet đã kiểm tra chưa có lợi thế riêng. Chưa phải test độc lập và không có hiệu quả giảm VRAM.
+
+---
+
 # 📖 Диссертация Wavelet–BC7 · Bản thảo học thuật mới (05.12.2026)
 
 **Tên đăng ký giữ nguyên:** ИССЛЕДОВАНИЕ ВЛИЯНИЯ АДАПТИВНОЙ ВЕЙВЛЕТ-ПРЕДОБРАБОТКИ НА КАЧЕСТВО БЛОЧНОГО СЖАТИЯ ТЕКСТУР BC7
