@@ -1,3 +1,15 @@
+## 📖 TIẾP TỤC LUẬN VĂN / ЧИТАТЬ ДИССЕРТАЦИЮ
+
+- **[📄 BẢN WORD TIẾNG NGA: mở bản thảo năm chương](05_Thesis/Word_Drafts/WaveletBC7_Working_Manuscript_RU.docx)** — có liên kết DOI; chưa phải bản luận văn hoàn chỉnh được duyệt.
+- **[📖 ĐỌC TỪNG CHƯƠNG / ВВЕДЕНИЕ + ГЛАВЫ 1–5](05_Thesis/README.md)** — đọc trực tiếp trên GitHub.
+- **[📚 THƯ VIỆN KHOA HỌC: 91 bản ghi học thuật được sàng lọc sơ bộ](01_Literature/READ_ME_FIRST.md)** — phân thư mục theo chủ đề, DOI và nguồn toàn văn khi có quyền truy cập.
+- **[📊 MA TRẬN EXCEL](01_Literature/WaveletBC7_Literature_Matrix.xlsx)** — cập nhật từ CSV bằng GitHub Actions.
+- **[🧮 CÔNG THỨC ĐỐI CHIẾU VỚI MÃ PYTHON](02_Theory/CODE_VERIFIED_MATHEMATICAL_ANALYSIS_RU.md)** — tránh viết sai thuật toán thực tế.
+
+**Tình trạng:** 91 bản ghi học thuật đang hoạt động (không đồng nghĩa 91 bài đã đọc toàn văn), 4 nguồn kỹ thuật, 5 PDF lưu hợp lệ, 8 bản ghi trùng/ngoài phạm vi đã loại. Năm ghi chú đọc sâu đã viết; các chương là bản thảo nghiên cứu, chưa hoàn tất luận văn.
+
+---
+
 ## 🔎 TÀI LIỆU & MẪU LUẬN VĂN — mở trực tiếp / открыть
 
 - **[📚 THƯ VIỆN KHOA HỌC: tìm tên, DOI, PDF, tiếng Nga/Anh](01_Literature/READ_ME_FIRST.md)** — theo từng thư mục chủ đề, dùng được trên điện thoại.
