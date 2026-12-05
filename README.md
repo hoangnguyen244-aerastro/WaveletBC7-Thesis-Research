@@ -1,3 +1,13 @@
+## 🔬 AWG-BC7 v2: đánh giá 936 lượt trên 72 texture TRAIN 1024×1024
+
+- [**📊 Đọc báo cáo v2 tiếng Nga — kết luận và Pareto**](04_Experiments/AWG_V2/RESULTS_TRAIN72_RU.md)
+- [**📥 CSV 936 dòng, kiểm toán SHA256 và cấu hình thí nghiệm**](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/tree/main/evidence/awg_v2_train72)
+- [**📘 Chương 5 cập nhật kết quả v2**](05_Thesis/Chapter_05/DRAFT_RU.md)
+
+Trên TRAIN, phương án **error-only + 25% BC7 refinement** đạt ~44,747 dB và 168,08 ms so với full baseline ~45,164 dB và 510,91 ms; không có Wavelet-scored method nào vượt đường biên Pareto. Đây là lựa chọn tạm thời theo ngân sách chất lượng, **chưa phải test độc lập và không chứng minh tính mới sáng chế**.
+
+---
+
 ## 🔬 ĐÃ CHẠY AWG-BC7 — kết quả BC7 thực tế có thể kiểm chứng
 
 - **[📊 Báo cáo AWG trên 6 nhóm texture TRAIN (tiếng Nga)](04_Experiments/AWG_V0/TRAIN_CROP_2026-12-05_REPORT_RU.md)**

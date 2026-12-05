@@ -98,3 +98,12 @@
 Проведена [успешная CI-проверка Windows/MSVC, run 47480476926](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/47480476926) на **одной** исходной обучающей текстуре `brick_07`, разрешение 1024×1024, пять режимов кодирования. Проверка подтвердила возможность компиляции MSVC, вычисления результатов и выполнение ограничения `SSE_{routed\_exact}≤SSE_{baseline}` в независимом Windows-окружении. Исходные данные эксперимента (5 строк CSV, provenance, SHA256 бинарника и настройки) [архивированы в GitHub](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/tree/main/evidence/awg_v1b_windows_smoke) после отдельного аудита исходного PNG.
 
 **Статус:** только инженерный smoke с **одним измерением без прогрева**, не сравнительный benchmark на фиксированном аппаратном ПК. Цифры времени Windows и Ubuntu из разных раннеров нельзя непосредственно объединять или использовать для доказательства ускорения между платформами.
+
+
+## 4.12. Бюджетированный полноразмерный эксперимент AWG v2
+
+В [исходном C++ AWG v2](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/native/awg_v2/awg_block_v2.cpp) реализованы fast BC7 4×4, точная декодированная SSE, блоковый Haar и top-K селектор для фиксированных бюджетов. Алгоритм не меняет исходные RGB-пиксели, результат совместим с BC7 DDS 8 bpp.
+
+[Workflow](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/47484606466) выполнил 72 TRAIN PNG × 13 методов и проверил 936 строк. Отдельный [Windows/MSVC/DirectXTex workflow](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/47484784733) прошёл контроль совместимости на шести DDS-файлах. Источники и протокол методологии: [AWG v2](../../04_Experiments/AWG_V2/PROTOCOL_PARETO_RU.md) и [отчёт](../../04_Experiments/AWG_V2/RESULTS_TRAIN72_RU.md).
+
+Время native-кодирования включает считывание блоков из уже загруженного RGB, вычисление оценки приоритета, ранжирование, BC7-кодирование и необходимое декодирование блока для выбора кандидата; время загрузки PNG, сохранения DDS и расчёта SSIM/PSNR исключено. Все результаты названы **TRAIN exploratory**, поскольку 120 исходных PNG уже использовались в прежних исследованиях.

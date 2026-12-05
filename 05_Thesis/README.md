@@ -93,3 +93,10 @@ So sánh cùng chính sách BC7 fast/full cho thấy **soft-threshold làm giả
 - [Workflow nghiên cứu 72 train × 13 cách chọn khối](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/workflows/awg-v2-train-pareto.yml)
 
 V2 bảo tồn pixel gốc, phân phối ngân sách mã hóa khối theo Wavelet hoặc các đối chứng sai số/phương sai/ngẫu nhiên. Chỉ khi benchmark xác minh được mới chọn phiên bản Pareto phù hợp.
+
+
+## 🔬 AWG v2 — результаты 72×13 (проверены)
+
+**[📊 Báo cáo AWG v2 tiếng Nga: 936 phép đo và Pareto](../04_Experiments/AWG_V2/RESULTS_TRAIN72_RU.md)** · **[📂 Dữ liệu gốc CSV và SHA256](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/tree/main/evidence/awg_v2_train72)**.
+
+Tập 72 ảnh TRAIN 1024×1024. Phương pháp error-only chọn đúng 25% khối đạt 44,747 dB/168,08 ms so với full BC7 45,164 dB/510,91 ms. Các biến thể Wavelet hiện tại không thuộc đường biên Pareto; đây là kết quả âm tính quan trọng đối với giả thuyết Wavelet.
