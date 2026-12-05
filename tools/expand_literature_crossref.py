@@ -1,7 +1,7 @@
 """Deterministic bibliographic discovery from publisher-deposited Crossref metadata.
 
 This is NOT automated full-text reading. New records get explicit status
-crossref_metadata_screened, DOI/source and a per-paper Markdown card.
+crossref_metadata_screened, DOI/source and a per-paper Markdown card; validator accepts this as NOT fully read.
 No PDFs are copied unless their redistribution license is separately checked.
 Run python tools/expand_literature_crossref.py .
 """
