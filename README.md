@@ -6,7 +6,7 @@
 - **[📊 MA TRẬN EXCEL](01_Literature/WaveletBC7_Literature_Matrix.xlsx)** — cập nhật từ CSV bằng GitHub Actions.
 - **[🧮 CÔNG THỨC ĐỐI CHIẾU VỚI MÃ PYTHON](02_Theory/CODE_VERIFIED_MATHEMATICAL_ANALYSIS_RU.md)** — tránh viết sai thuật toán thực tế.
 
-**Tình trạng:** 91 bản ghi học thuật đang hoạt động (không đồng nghĩa 91 bài đã đọc toàn văn), 4 nguồn kỹ thuật, 5 PDF lưu hợp lệ, 8 bản ghi trùng/ngoài phạm vi đã loại. Năm ghi chú đọc sâu đã viết; các chương là bản thảo nghiên cứu, chưa hoàn tất luận văn.
+**Tình trạng:** 91 bản ghi học thuật đang hoạt động (không đồng nghĩa 91 bài đã đọc toàn văn), 4 nguồn kỹ thuật, 5 PDF lưu hợp lệ, 8 bản ghi trùng/ngoài phạm vi đã loại. Tám ghi chú nghiên cứu đã viết (một số dựa trên abstract/metadata, không phải toàn văn); các chương là bản thảo nghiên cứu, chưa hoàn tất luận văn.
 
 ---
 
