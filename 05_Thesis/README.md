@@ -68,3 +68,10 @@ Repository hiện Public; trước khi viết thêm chi tiết có thể đăng 
 - [📕 Chương 5 cập nhật kết quả v1](Chapter_05/DRAFT_RU.md)
 
 **Tình trạng:** v1 chạy được và compatible BC7. Theo dữ liệu đo, `wavelet_fast` giảm chất lượng mạnh và kém `fast_plain` cả PSNR và tốc độ; `routed_exact` chỉ tăng ~0,007 dB PSNR trong khi chạy chậm hơn. Kết quả không chứng minh tính mới sáng chế hay độ hiệu quả trên GPU.
+
+
+## AWG v1b: tác động của tiền xử lý Wavelet đã được tách riêng trên train
+
+[📊 Báo cáo kiểm thử ablation 72 ảnh full-resolution](../04_Experiments/AWG_V1/ABLATION_TRAIN72_RU.md) · [360 dòng CSV](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/evidence/awg_v1b_train72/raw_results_train72.csv).
+
+So sánh cùng chính sách BC7 fast/full cho thấy **soft-threshold làm giảm PSNR trung bình 6,3211 dB** trên 72 train texture và tăng chi phí mã hóa. Đây là kết quả phát triển mang tính phủ định đối với công thức hiện tại; không gọi là kiểm thử độc lập.
