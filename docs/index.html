@@ -11,7 +11,7 @@ button,input{font:inherit}button{cursor:pointer}a{color:#115a80;text-underline-o
 header{height:74px;background:#102e41;color:#f5fcff;display:flex;align-items:center;gap:14px;padding:12px 25px;box-shadow:0 3px 12px #20364726}
 header .mark{width:37px;height:42px;border:2px solid #d5b67c;border-radius:4px;display:grid;place-items:center;font-size:23px}
 header .name{font:700 19px system-ui,sans-serif;letter-spacing:.03em}header .sub{font:12px system-ui,sans-serif;color:#c5d5df;margin-top:3px}
-.top{display:grid;grid-template-columns:270px minmax(0,1fr);height:calc(100vh - 74px)}
+.top{display:grid;grid-template-columns:270px minmax(0,1fr);height:calc(100vh - 117px)}
 aside{background:#f7fafb;border-right:1px solid #c9d6de;overflow:auto;padding:19px 16px}
 aside h2{font:700 12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#62798b;margin:10px 0}
 #search{width:100%;padding:12px;border:1px solid #b7cbd7;border-radius:9px;font:14px system-ui,sans-serif;background:white}
@@ -50,6 +50,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #dc9a
 </head>
 <body>
 <header><div class="mark">W</div><div><div class="name">WAVELET–BC7 · ЭЛЕКТРОННАЯ ДИССЕРТАЦИЯ</div><div class="sub">Научная рабочая версия · содержание проходит проверку и согласование</div></div></header>
+<div style="background:#e8f3f5;border-bottom:1px solid #bfdae0;padding:10px 24px;font:600 13px/1.5 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:19px"><a target="_blank" rel="noopener" href="https://github.com/hoangnguyen244-aerastro/WaveletBC7-Thesis-Research/blob/main/05_Thesis/README.md">📖 Полные рабочие тексты: введение + 5 глав</a><a target="_blank" rel="noopener" href="https://github.com/hoangnguyen244-aerastro/WaveletBC7-Thesis-Research/blob/main/05_Thesis/Word_Drafts/WaveletBC7_Working_Manuscript_RU.docx">📝 Word-документ</a><a target="_blank" rel="noopener" href="https://github.com/hoangnguyen244-aerastro/WaveletBC7-Thesis-Research/blob/main/01_Literature/READ_ME_FIRST.md">📚 91 научная запись и DOI</a></div>
 <div class="top">
 <aside><h2>Поиск / Tìm kiếm</h2><input id="search" type="search" placeholder="Например: PSNR, Haar, BC7…" aria-label="Поиск по тексту и названиям"/><div id="status">Введите слово для поиска</div><h2>Оглавление / Mục lục</h2><nav id="toc" aria-label="Содержание"></nav><div class="tip"><strong>Как читать:</strong> выберите главу слева, используйте стрелки внизу; нажимайте ссылки [1], [2] и рисунки, чтобы открыть источники и материалы. Это интерактивный план и проверяемые заметки, а не окончательный текст утверждённой ВКР.<br><br><strong>Tiếng Việt:</strong> Chọn chương bên trái, lật trang bằng nút dưới, tìm theo từ khóa. Nhấn mã tài liệu để mở nguồn.</div></aside>
 <main><div class="toolbar"><div class="tabs"><button class="active" data-tab="reader">📖 Книга</button><button data-tab="refs">📚 Источники</button><button data-tab="figs">📊 Рисунки и таблицы</button></div><div id="counter" aria-live="polite"></div></div><div class="book"><article id="paper" class="sheet" aria-live="polite"></article></div><div class="bottom"><button class="navbutton" id="prev">← Предыдущая / Trước</button><strong id="pageCount"></strong><button class="navbutton" id="next">Следующая / Sau →</button></div></main>
