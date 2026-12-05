@@ -10,13 +10,15 @@
 
 ## Raw evidence checklist
 
-- [ ] Successful end-to-end Windows BC7 encoding + independent decoding run verified.
-- [ ] Correct `raw_results.csv` (four synthetic patterns × six methods = 24 rows).
-- [ ] Independent merged DDS pixel-equivalence checks confirmed for both selectors.
-- [ ] Original filenames, version hashes and `environment.json` attached to run.
-- [ ] Numeric CSV archived **durably**, not only in a time-expiring Actions artifact.
+- [x] Successful end-to-end Windows BC7 encoding + independent decoding run verified ([CI 47476831589](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/47476831589)).
+- [x] Correct `raw_results.csv` (four synthetic patterns × six methods = 24 rows).
+- [x] Independent merged DDS pixel-equivalence checks confirmed for both selectors.
+- [x] Original filenames, version hashes and `environment.json` attached to run.
+- [x] Numeric CSV, DDS and source PNGs [archived durably in GitHub](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/tree/main/evidence/awg_v0/ci_run_47476831589) after hash/format/SSE audit.
 - [ ] Verified real-world texture benchmark, not only synthetic smoke.
 - [ ] Independent validation/test without source-family leakage.
 - [ ] Quality-time baseline and block-wise speed-optimization compared to current encoders.
 
 **Never cite unchecked or incomplete runs as successful.** The previous V3 held-out results are not validation evidence for the new AWG code.
+
+- [📊 Scientific reading of this synthetic-only result](SYNTHETIC_2026-12-05_REPORT_RU.md)

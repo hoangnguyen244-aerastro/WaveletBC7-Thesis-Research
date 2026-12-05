@@ -45,3 +45,5 @@ Repository hiện Public; trước khi viết thêm chi tiết có thể đăng 
 - [Исходный Python код AWG v0](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/src/awg_bc7/core.py).
 
 Код v0 **реализован**, но это демонстрация базовой схемы выбора BC7-блоков. Он не подтверждает ускорение/уменьшение размера/патентную новизну. Новые PC-бенчмарки и более сильный кодер необходимы отдельно.
+
+- [📊 **AWG v0: đã có kết quả chạy Windows kiểm chứng (synthetic-only)**](../04_Experiments/AWG_V0/SYNTHETIC_2026-12-05_REPORT_RU.md)
