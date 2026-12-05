@@ -86,3 +86,19 @@
 Сохранённые первичные данные: [CSV](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/evidence/awg_v0/ci_run_47476831589/raw_results.csv) · [аудит SHA и формата](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/evidence/awg_v0/ci_run_47476831589/EVIDENCE_AUDIT.json) · [полный отчёт](../../04_Experiments/AWG_V0/SYNTHETIC_2026-12-05_REPORT_RU.md).
 
 В этом разделе представлены **только результаты программной достоверности конструкции**, а не основные выводы ВКР. Полноценный V4-бенчмарк предстоит провести отдельно.
+
+
+## 5.11. Проверка инженерной конструкции на texture crops из резервной части TRAIN
+
+Дополнительно к синтетическим изображениям AWG-BC7 v0 был проверен на шести центральных областях 64×64 из оригинальных PNG категории Brick, Fabric, Metal, Organic, Stone и Wood, по **одной** на каждую группу, выбранной исключительно из части `train` ранее сформированного V3-разбиения. Для этого созданы отдельный runner [`run_awg_train_smoke.py`](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/scripts/run_awg_train_smoke.py), Windows run [47477057697](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/47477057697) и отдельная проверка [SHA256/metadata/run 47477307683](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/47477307683).
+
+| Категория (один TRAIN crop) | SSE baseline | SSE routed | SSE exhaustive |
+|---|---:|---:|---:|
+| Brick | 63073 | 62925 | 62920 |
+| Fabric | 2407 | 2407 | 2407 |
+| Metal | 24604 | 24564 | 24564 |
+| Organic | 14249 | 14249 | 14242 |
+| Stone | 203005 | 202425 | 202425 |
+| Wood | 94287 | 94204 | 94047 |
+
+`SSE` — это сумма квадратов ошибок, **не MSE**. Выбор лучшего блока автоматически не хуже включённого в набор baseline по SSE. Таблица лишь подтверждает работоспособность сборки BC7 на нескольких входных структурах. **Тест не является независимым held-out benchmark:** `n=1` crop на категорию; происхождение коллекции и возможная зависимость исходников требуют дополнительной проверки. Пользовательские показатели real-time GPU sampling, скорость оптимизированного encoder и патентная новизна на основании данных результатов не утверждаются. Полные исходные данные в [документе с provenance](../../04_Experiments/AWG_V0/TRAIN_CROP_2026-12-05_REPORT_RU.md).

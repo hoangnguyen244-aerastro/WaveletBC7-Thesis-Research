@@ -47,3 +47,5 @@ Repository hiện Public; trước khi viết thêm chi tiết có thể đăng 
 Код v0 **реализован**, но это демонстрация базовой схемы выбора BC7-блоков. Он не подтверждает ускорение/уменьшение размера/патентную новизну. Новые PC-бенчмарки и более сильный кодер необходимы отдельно.
 
 - [📊 **AWG v0: đã có kết quả chạy Windows kiểm chứng (synthetic-only)**](../04_Experiments/AWG_V0/SYNTHETIC_2026-12-05_REPORT_RU.md)
+
+- [📊 Kiểm thử AWG trên 6 texture train và bằng chứng SHA256](../04_Experiments/AWG_V0/TRAIN_CROP_2026-12-05_REPORT_RU.md)

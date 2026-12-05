@@ -22,3 +22,16 @@
 **Never cite unchecked or incomplete runs as successful.** The previous V3 held-out results are not validation evidence for the new AWG code.
 
 - [📊 Scientific reading of this synthetic-only result](SYNTHETIC_2026-12-05_REPORT_RU.md)
+
+
+## Новая работа: TRAIN-only texture crop smoke
+
+- [x] [Windows AWG native BC7 crop pilot — successful run 47477057697](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/47477057697)
+- [x] 6 materials × 1 crop 64×64 × 6 approaches = 36 archived observations
+- [x] Original PNG SHA256 and `split=train` checked by [archive workflow 47477307683](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/47477307683)
+- [x] Correct BC7 block DDS and unchanged payload size; routed and exhaustive SSE bounded by included baseline
+- [x] [Durable 121-file archive](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/tree/main/evidence/awg_v0/train_crop_ci_47477057697)
+- [ ] Independent licensed 1024×1024 validation/test beyond internal/debug train
+- [ ] Actual accelerated encoder, quality matched benchmark, repeated PC timings
+
+[📊 Detailed scientific interpretation](TRAIN_CROP_2026-12-05_REPORT_RU.md)
