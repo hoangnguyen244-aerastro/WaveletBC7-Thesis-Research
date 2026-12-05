@@ -1,0 +1,25 @@
+name: Curate seminal DOI records and exclude unrelated records
+on:
+  push:
+    branches: [main]
+    paths: ['tools/curate_core_dois.py', '.github/workflows/curate-core-dois.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python tools/curate_core_dois.py
+      - run: python tools/check_reference_register.py
+      - name: Commit only vetted DOI metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 01_Literature/references.csv 01_Literature/CURATED_DOI_AUDIT.json 01_Literature/English
+          git diff --cached --quiet || (git commit -m "Add seminal exact-DOI metadata and flag off-topic sources" && git push)
