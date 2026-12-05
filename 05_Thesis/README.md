@@ -35,3 +35,13 @@
 ## Vấn đề bảo mật quan trọng
 
 Repository hiện Public; trước khi viết thêm chi tiết có thể đăng ký sáng chế phải xử lý chiến lược nộp đơn và quyền công bố cùng chuyên gia. Việc chuyển sang Private không đảo ngược tình trạng công khai đã xảy ra.
+
+
+## Новые реальные шаги разработки AWG-BC7
+
+- [Строгая математическая спецификация AWG v0](Chapter_03/DRAFT_RU.md#39-проверяемый-программный-прототип-awg-bc7-v0-реализован-не-патентно-новый).
+- [Синтетический pilot на Windows + протокол](../04_Experiments/AWG_V0/PROTOCOL_RU.md).
+- [Реестр CI и экспериментальных доказательств](../04_Experiments/AWG_V0/EVIDENCE_INDEX.md).
+- [Исходный Python код AWG v0](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/src/awg_bc7/core.py).
+
+Код v0 **реализован**, но это демонстрация базовой схемы выбора BC7-блоков. Он не подтверждает ускорение/уменьшение размера/патентную новизну. Новые PC-бенчмарки и более сильный кодер необходимы отдельно.

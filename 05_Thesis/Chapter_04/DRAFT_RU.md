@@ -61,3 +61,16 @@
 ## Выводы
 
 Предложены критерии инженерной реализуемости, фактического измерения и честного сравнения. Ни скорость, ни качество, ни степень сжатия новой системы здесь не объявляются достигнутыми.
+
+
+## 4.9. Первая воспроизводимая проверка AWG-BC7 v0
+
+Реализованы [основной код AWG](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/src/awg_bc7/core.py), [синтетический runner](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/scripts/run_awg_pilot.py), [unit tests](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/blob/main/tests/test_awg_v0.py) и [GitHub Actions workflow](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/workflows/awg-v0-pilot.yml).
+
+На первом этапе применяются **четыре полностью синтетические текстуры 64×64**: градиент, шахматная структура, периодические полосы и псевдослучайный шум при фиксированном seed 20261205. Это проверка корректности программных компонентов, **не научно репрезентативный benchmark**. В Linux CI проверяются вычисление признаков, работа порогов, свойство baseline safeguard и точность сборки DDS на искусственном заголовке DX10. Windows CI кодирует реальные BC7-кандидаты и декодирует итоговую DDS с помощью `texconv.exe` (режим CPU, BC7_UNORM_SRGB, один mip). Файл журнала `environment.json` содержит версию Python, commit и SHA256 бинарника кодировщика.
+
+Для каждого синтетического теста сохраняются исходный PNG, четыре предобработанных RGB, закодированные BC7 DDS, декодированные PNG, итоговые `routed/exhaustive` DDS, метрики, время отдельных этапов и SHA256 manifest. Исходные текстуры V3 и независимый тестовый split не затрагиваются.
+
+Важное ограничение учёта времени: кандидатные изображения кодируются **полностью и заранее**. Поэтому текущий код измеряет затраты на демонстрацию и точное сравнение, но **не подтверждает** ускорение BC7 по отношению к обычному однократному кодированию. GitHub-hosted Windows runner не является фиксированной лабораторной PC-системой; будущий benchmark требует отдельных запусков на известном железе с повторениями.
+
+Сведения о запуске и интерпретации см. [AWG v0 pilot protocol](../../04_Experiments/AWG_V0/PROTOCOL_RU.md).
